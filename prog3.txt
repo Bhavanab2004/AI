@@ -1,0 +1,220 @@
+npx create-react-app program3
+create folder inside src ResumeCreate
+Education.js
+
+
+import React from "react";
+
+class EdTable extends React.Component {
+    render() {
+        const education = [
+            {
+                id: 1,
+                name: "National Public School",
+                place: "Bengaluru",
+                stddeg: "10th",
+                grade: "A+"
+            },
+            {
+                id: 2,
+                name: "Indian Institute of Science",
+                place: "Bengaluru",
+                stddeg: "under grade",
+                grade: "9.8"
+            }
+        ];
+
+        const edudetails = education.map(educ =>
+            <EdRow
+                key={educ.id}
+                id={educ.id}
+                name={educ.name}
+                place={educ.place}
+                stddeg={educ.stddeg}
+                grade={educ.grade}
+            />
+        );
+
+        return (
+            <table>
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>name</th>
+                        <th>place</th>
+                        <th>education</th>
+                        <th>grade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {edudetails}
+                </tbody>
+            </table>
+        );
+    }
+}
+
+class EdRow extends React.Component {
+    render() {
+        return (
+            <tr>
+                <td>{this.props.id}</td>
+                <td>{this.props.name}</td>
+                <td>{this.props.place}</td>
+                <td>{this.props.stddeg}</td>
+                <td>{this.props.grade}</td>
+            </tr>
+        );
+    }
+}
+
+class Education extends React.Component {
+    render() {
+        return (
+            <section>
+                <h2>Educational Details</h2>
+                <EdTable />
+            </section>
+        );
+    }
+}
+
+export default Education;
+
+
+Resume_Header.js
+
+import React from "react";
+
+class Resume_Header extends React.Component {
+    render() {
+        return (
+            <h1>Resume Details</h1>
+        );
+    }
+}
+
+export default Resume_Header;
+
+Resume_Person_Info.js
+
+
+import React from "react";
+
+class Resume_Person_Info extends React.Component {
+    render() {
+        return (
+            <div className="personal-info">
+
+                <div>
+                    Name:
+                    <p>Prashanth K</p>
+                </div>
+
+                <div>
+                    Address:
+                    <p>Kengeri</p>
+                </div>
+
+                <div>
+                    Phone No:
+                    <p>1234567890</p>
+                </div>
+
+                <div>
+                    Email ID:
+                    <p>prashanthk@rvce.edu.in</p>
+                </div>
+
+            </div>
+        );
+    }
+}
+
+export default Resume_Person_Info;
+
+index.js
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+
+import Resume_Header from './ResumeCreate/Resume_Header';
+import Resume_Person_Info from './ResumeCreate/Resume_Person_Info';
+import Education from './ResumeCreate/Education';
+
+const root = ReactDOM.createRoot(
+    document.getElementById('root')
+);
+
+root.render(
+    <React.StrictMode>
+        <Resume_Header />
+        <Resume_Person_Info />
+        <Education />
+    </React.StrictMode>
+);
+
+index.css
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 30px;
+}
+
+#root {
+    max-width: 850px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+h1 {
+    text-align: center;
+    color: darkblue;
+    border-bottom: 2px solid darkblue;
+    padding-bottom: 15px;
+}
+
+h2 {
+    color: darkblue;
+    margin-top: 25px;
+}
+
+.personal-info {
+    line-height: 1.5;
+}
+
+.personal-info p {
+    display: inline;
+    margin-left: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: darkblue;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+
+npm start
